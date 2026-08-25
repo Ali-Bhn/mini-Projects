@@ -1,0 +1,126 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #14004e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+.scene {
+    perspective: 1200px;
+}
+
+.card {
+    width: min(90vw, 380px);
+    padding: 2.5rem 2rem;
+    background: #161a20;
+    border-radius: 24px;
+    color: #f0f0f0;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg) rotateY(0deg);
+    transition: transform .15s ease-out, box-shadow .3s;
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, .5),
+        0 0 80px rgba(0, 140, 255, .15),
+        0 0 80px rgba(225, 0, 255, .1);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: linear-gradient(to bottom right, #008cff, #e100ff);
+    z-index: -1;
+    transform: translateZ(-30px);
+    filter: blur(1px);
+    opacity: .5;
+}
+
+h1 {
+    margin: 0 0 .25rem;
+    font-size: 1.75rem;
+    transform: translateZ(50px);
+}
+
+.subtitle {
+    margin: 0 0 1.75rem;
+    color: #a0a0b0;
+    font-size: .9rem;
+    transform: translateZ(40px);
+}
+
+.field {
+    margin-bottom: 1.25rem;
+    transform: translateZ(35px);
+}
+
+label {
+    display: block;
+    margin-bottom: .4rem;
+    font-size: .8rem;
+    color: #c0c0d0;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: .75rem 1rem;
+    background: #0d0f14;
+    border: 1px solid #2a2e38;
+    border-radius: 12px;
+    color: #f0f0f0;
+    font-family: inherit;
+    font-size: .95rem;
+    resize: none;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #008cff;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6), 0 0 12px rgba(0, 140, 255, .4);
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    margin-top: .5rem;
+    background-color: #161a20;
+    border: 0;
+    border-radius: 1000px;
+    color: #f0f0f0;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transform: translateZ(45px);
+    transition: transform .2s, box-shadow .3s;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to bottom right, #008cff, #e100ff);
+    border-radius: 1000px;
+    z-index: -1;
+}
+
+button:hover {
+    transform: translateZ(45px) scale(1.03);
+    box-shadow: 0 10px 30px #008cffc3, 0 10px 30px #e100ffc2;
+}
+
+button:active {
+    transform: translateZ(45px) scale(.98);
+}
